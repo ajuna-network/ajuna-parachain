@@ -58,6 +58,9 @@ jobs:
 
       - name: Install Protoc
         uses: arduino/setup-protoc@v3
+        with:
+          # Unauthenticated GitHub API calls hit the shared runner rate limit.
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
 
       # librocksdb-sys (bindgen) needs libclang, which the runner image does not always provide.
       - name: Install libclang
@@ -166,6 +169,9 @@ jobs:
 
       - name: Install Protoc
         uses: arduino/setup-protoc@v3
+        with:
+          # Unauthenticated GitHub API calls hit the shared runner rate limit.
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
 
       # librocksdb-sys (bindgen) needs libclang, which the runner image does not always provide.
       - name: Install libclang
@@ -198,6 +204,9 @@ jobs:
 
       - name: Install Protoc
         uses: arduino/setup-protoc@v3
+        with:
+          # Unauthenticated GitHub API calls hit the shared runner rate limit.
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
 
       # librocksdb-sys (bindgen) needs libclang, which the runner image does not always provide.
       - name: Install libclang
