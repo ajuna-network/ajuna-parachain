@@ -57,6 +57,10 @@ jobs:
       - name: Install Protoc
         uses: arduino/setup-protoc@v3
 
+      # librocksdb-sys (bindgen) needs libclang, which the runner image does not always provide.
+      - name: Install libclang
+        run: sudo apt-get update && sudo apt-get install -y libclang-dev clang
+
       - name: Fetch cache
         uses: Swatinem/rust-cache@v2
         with:
@@ -149,6 +153,10 @@ jobs:
       - name: Install Protoc
         uses: arduino/setup-protoc@v3
 
+      # librocksdb-sys (bindgen) needs libclang, which the runner image does not always provide.
+      - name: Install libclang
+        run: sudo apt-get update && sudo apt-get install -y libclang-dev clang
+
       - name: Fetch cache
         uses: Swatinem/rust-cache@v2
         with:
@@ -176,6 +184,10 @@ jobs:
 
       - name: Install Protoc
         uses: arduino/setup-protoc@v3
+
+      # librocksdb-sys (bindgen) needs libclang, which the runner image does not always provide.
+      - name: Install libclang
+        run: sudo apt-get update && sudo apt-get install -y libclang-dev clang
 
       - name: Fetch cache
         uses: Swatinem/rust-cache@v2
