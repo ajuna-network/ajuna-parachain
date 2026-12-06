@@ -39,7 +39,7 @@ pub fn ajuna_chain_spec(
 
 	GenericChainSpec::builder(
 		ajuna_runtime::WASM_BINARY.expect("WASM binary was not built, please build it!"),
-		Extensions { relay_chain: relay_chain.id().to_string(), para_id: para_id.into() },
+		Extensions::new(relay_chain.id().to_string(), para_id.into()),
 	)
 	.with_name(&format!("Ajuna {}", relay_chain.name()))
 	.with_id(&format!("ajuna-{}", relay_chain.id()))

@@ -3,10 +3,12 @@ authors    = [ "Ajuna Network <https://github.com/ajuna-network>" ]
 edition    = "2024"
 homepage   = "https://ajuna.io"
 repository = "https://github.com/ajuna-network/Ajuna"
-version    = "0.8.9"
+version    = "0.8.10"
 
 [workspace.metadata.psvm]
-version = "polkadot-stable2506-1"
+# Version of the node (client) crates. The runtime crates are pinned to polkadot-stable2506-1,
+# see the comment in `[workspace.dependencies]`.
+version = "polkadot-stable2606-5"
 
 [workspace]
 resolver = "2"
@@ -36,10 +38,63 @@ smallvec    = { version = "1.11.1", default-features = false }
 parity-scale-codec = { version = "3.0.0", default-features = false }
 scale-info         = { version = "2.1.1", default-features = false }
 
+# -----------------------------------------------------------------------------------------
+# Node (client) side: polkadot-stable2606-5, managed with `psvm -v polkadot-stable2606-5`.
+# -----------------------------------------------------------------------------------------
+cumulus-client-cli                     = { version = "0.35.0" }
+cumulus-client-collator                = { version = "0.35.0" }
+cumulus-client-consensus-aura          = { version = "0.35.0" }
+cumulus-client-consensus-common        = { version = "0.35.0" }
+cumulus-client-consensus-relay-chain   = { version = "0.35.0" }
+cumulus-client-network                 = { version = "0.35.0", default-features = false }
+cumulus-client-parachain-inherent      = { version = "0.29.0" }
+cumulus-client-service                 = { version = "0.40.0", default-features = false }
+cumulus-primitives-parachain-inherent  = { version = "0.26.0", default-features = false }
+cumulus-relay-chain-interface          = { version = "0.35.0" }
+frame-benchmarking-cli                 = { version = "62.0.0" }
+pallet-transaction-payment-rpc         = { version = "52.0.0" }
+polkadot-cli                           = { version = "40.0.0" }
+polkadot-omni-node-lib                 = { version = "0.22.0" }
+polkadot-primitives                    = { version = "25.0.0", default-features = false }
+sc-basic-authorship                    = { version = "0.58.0" }
+sc-chain-spec                          = { version = "54.0.0" }
+sc-cli                                 = { version = "0.64.0" }
+sc-client-api                          = { version = "49.0.0" }
+sc-consensus                           = { version = "0.60.0" }
+sc-executor                            = { version = "0.50.0" }
+sc-network                             = { version = "0.61.0" }
+sc-network-sync                        = { version = "0.60.0" }
+sc-offchain                            = { version = "56.0.0" }
+sc-rpc                                 = { version = "57.0.0" }
+sc-service                             = { version = "0.63.0" }
+sc-sysinfo                             = { version = "50.0.0" }
+sc-telemetry                           = { version = "33.0.0" }
+sc-tracing                             = { version = "49.0.0" }
+sc-transaction-pool                    = { version = "49.0.0" }
+sc-transaction-pool-api                = { version = "48.0.0" }
+sp-blockchain                          = { version = "46.0.1" }
+sp-consensus                           = { version = "0.49.0", default-features = false }
+sp-keystore                            = { version = "0.49.0", default-features = false }
+sp-timestamp                           = { version = "43.0.0", default-features = false }
+substrate-build-script-utils           = { version = "11.0.3" }
+substrate-frame-rpc-system             = { version = "56.0.0" }
+substrate-prometheus-endpoint          = { version = "0.17.7" }
+substrate-state-trie-migration-rpc     = { version = "55.0.0" }
+
+# -----------------------------------------------------------------------------------------
+# Runtime side: pinned to polkadot-stable2506-1 (on-chain runtime, spec 809).
+#
+# ORML (1.5.0), ajuna-pallets (`aaa-stable`) and the integritee pallets are only available for
+# stable2506, so the runtime can not follow the node yet. The node only uses these crates for
+# the types it shares with `ajuna-runtime` in the chain-spec code.
+#
+# NOTE: `psvm` bumps these entries too; revert them after running it until the runtime is
+# upgraded.
+# -----------------------------------------------------------------------------------------
+
 # Substrate
 assets-common                              = { version = "0.22.0", default-features = false }
 frame-benchmarking                         = { version = "41.0.1", default-features = false }
-frame-benchmarking-cli                     = { version = "49.1.0" }
 frame-executive                            = { version = "41.0.0", default-features = false }
 frame-metadata-hash-extension              = { version = "0.9.0", default-features = false }
 frame-support                              = { version = "41.0.0", default-features = false }
@@ -68,57 +123,29 @@ pallet-scheduler                           = { version = "42.0.0", default-featu
 pallet-session                             = { version = "41.0.0", default-features = false }
 pallet-timestamp                           = { version = "40.0.0", default-features = false }
 pallet-transaction-payment                 = { version = "41.0.0", default-features = false }
-pallet-transaction-payment-rpc             = { version = "44.0.0" }
 pallet-transaction-payment-rpc-runtime-api = { version = "41.0.0", default-features = false }
 pallet-treasury                            = { version = "40.0.0", default-features = false }
 pallet-utility                             = { version = "41.0.0", default-features = false }
-sc-basic-authorship                        = { version = "0.50.0" }
-sc-chain-spec                              = { version = "44.0.0" }
-sc-cli                                     = { version = "0.53.1" }
-sc-client-api                              = { version = "40.0.0" }
-sc-consensus                               = { version = "0.50.0" }
-sc-executor                                = { version = "0.43.0" }
-sc-network                                 = { version = "0.51.1" }
-sc-network-sync                            = { version = "0.50.0" }
-sc-offchain                                = { version = "46.0.0" }
-sc-rpc                                     = { version = "46.0.0" }
-sc-service                                 = { version = "0.52.0" }
-sc-sysinfo                                 = { version = "43.0.0" }
-sc-telemetry                               = { version = "29.0.0" }
-sc-tracing                                 = { version = "40.0.0" }
-sc-transaction-pool                        = { version = "40.1.0" }
-sc-transaction-pool-api                    = { version = "40.0.0" }
 sp-api                                     = { version = "37.0.0", default-features = false }
 sp-block-builder                           = { version = "37.0.0", default-features = false }
-sp-blockchain                              = { version = "40.0.0" }
-sp-consensus                               = { version = "0.43.0", default-features = false }
 sp-consensus-aura                          = { version = "0.43.0", default-features = false }
 sp-core                                    = { version = "37.0.0", default-features = false }
 sp-genesis-builder                         = { version = "0.18.0", default-features = false }
 sp-inherents                               = { version = "37.0.0", default-features = false }
 sp-keyring                                 = { version = "42.0.0", default-features = false }
-sp-keystore                                = { version = "0.43.0", default-features = false }
 sp-offchain                                = { version = "37.0.0", default-features = false }
 sp-io                                      = { version = "41.0.1", default-features = false }
 sp-runtime                                 = { version = "42.0.0", default-features = false }
 sp-session                                 = { version = "39.0.0", default-features = false }
 sp-std                                     = { version = "14.0.0", default-features = false }
 sp-storage                                 = { version = "22.0.0", default-features = false }
-sp-timestamp                               = { version = "37.0.0", default-features = false }
 sp-transaction-pool                        = { version = "37.0.0", default-features = false }
 sp-version                                 = { version = "40.0.0", default-features = false }
-substrate-build-script-utils               = { version = "11.0.0" }
-substrate-frame-rpc-system                 = { version = "45.0.0" }
-substrate-prometheus-endpoint              = { version = "0.17.6" }
 substrate-wasm-builder                     = { version = "27.0.0" }
-substrate-state-trie-migration-rpc         = { version = "44.0.0" }
 
 # Polkadot
 pallet-xcm                    = { version = "20.1.2", default-features = false }
-polkadot-cli                  = { version = "25.0.0" }
-polkadot-omni-node-lib        = { version = "0.7.0" }
 polkadot-parachain-primitives = { version = "17.0.0", default-features = false }
-polkadot-primitives           = { version = "19.0.0", default-features = false }
 polkadot-runtime-common       = { version = "20.0.0", default-features = false }
 xcm                           = { version = "17.0.0", package = "staging-xcm", default-features = false }
 xcm-builder                   = { version = "21.1.0", package = "staging-xcm-builder", default-features = false }
@@ -126,15 +153,6 @@ xcm-executor                  = { version = "20.0.1", package = "staging-xcm-exe
 xcm-runtime-apis              = { version = "0.8.0", default-features = false }
 
 # Cumulus
-cumulus-client-cli                      = { version = "0.24.0" }
-cumulus-client-collator                 = { version = "0.24.0" }
-cumulus-client-consensus-aura           = { version = "0.24.0" }
-cumulus-client-consensus-common         = { version = "0.24.0" }
-cumulus-client-consensus-proposer       = { version = "0.20.0" }
-cumulus-client-consensus-relay-chain    = { version = "0.24.0" }
-cumulus-client-network                  = { version = "0.24.0", default-features = false }
-cumulus-client-parachain-inherent       = { version = "0.18.0" }
-cumulus-client-service                  = { version = "0.25.0", default-features = false }
 cumulus-pallet-aura-ext                 = { version = "0.21.0", default-features = false }
 cumulus-pallet-parachain-system         = { version = "0.21.0", default-features = false }
 cumulus-pallet-session-benchmarking     = { version = "22.0.0", default-features = false }
@@ -142,9 +160,7 @@ cumulus-pallet-xcm                      = { version = "0.20.0", default-features
 cumulus-pallet-xcmp-queue               = { version = "0.21.0", default-features = false }
 cumulus-primitives-aura                 = { version = "0.18.0", default-features = false }
 cumulus-primitives-core                 = { version = "0.19.0", default-features = false }
-cumulus-primitives-parachain-inherent   = { version = "0.19.0", default-features = false }
 cumulus-primitives-utility              = { version = "0.21.0", default-features = false }
-cumulus-relay-chain-interface           = { version = "0.24.0" }
 pallet-collator-selection               = { version = "22.0.0", default-features = false }
 parachains-common                       = { version = "22.0.0", default-features = false }
 parachain-info                          = { version = "0.21.0", package = "staging-parachain-info", default-features = false }
