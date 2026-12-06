@@ -59,6 +59,8 @@ impl pallet_assets::Config<MainAssetsInstance> for Runtime {
 	type RuntimeEvent = RuntimeEvent;
 	type Balance = AssetBalance;
 	type RemoveItemsLimit = ConstU32<1000>;
+	type ReserveData = ();
+	type AssetIdAllocator = ();
 	type AssetId = AssetIdForTrustBackedAssets;
 	type AssetIdParameter = parity_scale_codec::Compact<AssetIdForTrustBackedAssets>;
 	type Currency = Balances;
@@ -222,7 +224,7 @@ impl pallet_asset_conversion::Config for Runtime {
 	type PoolSetupFeeAsset = Native;
 	type PoolSetupFeeTarget = ResolveAssetTo<AssetConversionOrigin, Self::Assets>;
 	type LiquidityWithdrawalFee = LiquidityWithdrawalFee;
-	type LPFee = ConstU32<3>; // 0.3% swap fee
+	type LPFee = LpFee; // 0.3% swap fee
 	type PalletId = AssetConversionPalletId;
 	type MaxSwapPathLength = ConstU32<3>;
 	type MintMinLiquidity = ConstU128<100>;
@@ -237,6 +239,7 @@ parameter_types! {
 	pub const Native: NativeOrWithId<u32> = NativeOrWithId::Native;
 	// we charge no fee for liquidity withdrawal
 	pub const LiquidityWithdrawalFee: Permill = Permill::from_perthousand(0);
+	pub LpFee: Permill = Permill::from_rational(3u32, 1_000u32);
 }
 
 ord_parameter_types! {
@@ -254,6 +257,8 @@ impl pallet_assets::Config<PoolAssetsInstance> for Runtime {
 	type RuntimeEvent = RuntimeEvent;
 	type Balance = Balance;
 	type RemoveItemsLimit = ConstU32<1000>;
+	type ReserveData = ();
+	type AssetIdAllocator = ();
 	type AssetId = u32;
 	type AssetIdParameter = u32;
 	type Currency = Balances;

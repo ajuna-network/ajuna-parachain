@@ -20,9 +20,6 @@ polkadot-omni-node-lib = { features = [
 ], workspace = true }
 
 # Substrate
-# Note: `sp-core`, `sp-keyring`, `cumulus-primitives-core` and `xcm` are intentionally the
-# (older) versions the runtime is built with: they are only used together with types exported by
-# `ajuna-runtime` in the chain-spec code. See the workspace `Cargo.toml`.
 frame-benchmarking-cli         = { workspace = true }
 pallet-transaction-payment-rpc = { workspace = true }
 sc-basic-authorship            = { workspace = true }

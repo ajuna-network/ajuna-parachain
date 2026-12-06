@@ -24,7 +24,6 @@ use super::{
 use crate::weights;
 use core::marker::PhantomData;
 use cumulus_primitives_core::{AggregateMessageOrigin, GlobalConsensus, ParaId};
-use cumulus_primitives_utility::XcmFeesTo32ByteAccount;
 use frame_support::{
 	pallet_prelude::{Get, PalletInfoAccess, Weight},
 	parameter_types,
@@ -34,11 +33,9 @@ use frame_support::{
 	},
 };
 use frame_system::EnsureRoot;
-use orml_traits::{
-	location::{RelativeReserveProvider, Reserve},
-	parameter_type_with_key,
-};
+use orml_traits::{location::Reserve, parameter_type_with_key};
 use orml_xcm_support::IsNativeConcrete;
+use orml_xtokens::RelativeReserveProvider;
 use pallet_xcm::XcmPassthrough;
 use parachains_common::{AssetIdForTrustBackedAssets, message_queue::ParaIdToSibling};
 use parity_scale_codec::{Decode, DecodeWithMemTracking, Encode, MaxEncodedLen};
@@ -46,7 +43,7 @@ use polkadot_parachain_primitives::primitives::Sibling;
 use polkadot_runtime_common::xcm_sender::NoPriceForMessageDelivery;
 use scale_info::TypeInfo;
 use sp_core::ConstU32;
-use sp_runtime::{RuntimeDebug, traits::Convert};
+use sp_runtime::traits::Convert;
 use sp_std::{
 	convert::{From, Into},
 	prelude::*,
@@ -81,7 +78,7 @@ parameter_types! {
 	PartialEq,
 	Copy,
 	Clone,
-	RuntimeDebug,
+	Debug,
 	PartialOrd,
 	Ord,
 	TypeInfo,
@@ -301,6 +298,31 @@ impl Contains<(Location, Vec<Asset>)> for OnlyTeleportNative {
 	}
 }
 
+/// A `TakeRevenue` implementation that deposits the collected XCM fees to a 32 byte account.
+///
+/// Replacement for `cumulus_primitives_utility::XcmFeesTo32ByteAccount`, which was removed from
+/// the polkadot-sdk in polkadot-stable2603.
+pub struct XcmFeesTo32ByteAccount<FungiblesMutateAdapter, AccountId, ReceiverAccount>(
+	PhantomData<(FungiblesMutateAdapter, AccountId, ReceiverAccount)>,
+);
+impl<
+	FungiblesMutateAdapter: xcm_executor::traits::TransactAsset,
+	AccountId: Clone + Into<[u8; 32]>,
+	ReceiverAccount: Get<AccountId>,
+> xcm_builder::TakeRevenue
+	for XcmFeesTo32ByteAccount<FungiblesMutateAdapter, AccountId, ReceiverAccount>
+{
+	fn take_revenue(revenue: xcm_executor::AssetsInHolding) {
+		let receiver: Location =
+			AccountId32 { network: None, id: ReceiverAccount::get().into() }.into();
+		for holding in revenue.into_per_asset_holdings() {
+			if let Err((_, e)) = FungiblesMutateAdapter::deposit_asset(holding, &receiver, None) {
+				log::debug!(target: "xcm", "failed to deposit xcm fee revenue: {:?}", e);
+			}
+		}
+	}
+}
+
 pub type Traders = (
 	// for AJUN
 	FixedRateOfFungible<
@@ -394,7 +416,6 @@ impl xcm_executor::Config for XcmConfig {
 	type AssetTrap = PolkadotXcm;
 	type AssetLocker = ();
 	type AssetExchanger = ();
-	type AssetClaims = PolkadotXcm;
 	type SubscriptionService = PolkadotXcm;
 	type PalletInstancesInfo = crate::AllPalletsWithSystem;
 	type MaxAssetsIntoHolding = MaxAssetsIntoHolding;

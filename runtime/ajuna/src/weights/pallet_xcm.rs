@@ -407,4 +407,14 @@ impl<T: frame_system::Config> pallet_xcm::WeightInfo for WeightInfo<T> {
             .saturating_add(T::DbWeight::get().reads(2))
             .saturating_add(T::DbWeight::get().writes(2))
     }
+	// Taken from the asset-hub-westend weights of polkadot-stable2606-5, like the rest of this file
+	// is taken from a system parachain.
+	fn weigh_message() -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 8_604_000 picoseconds.
+		Weight::from_parts(8_790_000, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+	}
 }

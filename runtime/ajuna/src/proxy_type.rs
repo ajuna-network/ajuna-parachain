@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-use frame_support::{RuntimeDebugNoBound, pallet_prelude::MaxEncodedLen, traits::InstanceFilter};
+use frame_support::{DebugNoBound, pallet_prelude::MaxEncodedLen, traits::InstanceFilter};
 use parity_scale_codec::{Decode, DecodeWithMemTracking, Encode};
 use scale_info::TypeInfo;
 
@@ -31,23 +31,19 @@ use crate::RuntimeCall;
 	Encode,
 	Decode,
 	DecodeWithMemTracking,
-	RuntimeDebugNoBound,
+	DebugNoBound,
+	Default,
 	MaxEncodedLen,
 	TypeInfo,
 )]
 pub enum ProxyType {
+	#[default]
 	Any,
 	NonTransfer,
 	Governance,
 	Staking,
 	IdentityJudgement,
 	CancelProxy,
-}
-
-impl Default for ProxyType {
-	fn default() -> Self {
-		Self::Any
-	}
 }
 
 impl InstanceFilter<RuntimeCall> for ProxyType {
