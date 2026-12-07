@@ -8577,7 +8577,7 @@ dependencies = [
 [[package]]
 name = "orml-pallets-benchmarking"
 version = "0.15.0"
-source = "git+https://github.com/ajuna-network/ajuna-pallets.git?branch=aaa-stable-backport-polkadot-stable2606-5#f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb"
+source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb#f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -8734,7 +8734,7 @@ dependencies = [
 [[package]]
 name = "pallet-ajuna-affiliates"
 version = "0.15.0"
-source = "git+https://github.com/ajuna-network/ajuna-pallets.git?branch=aaa-stable-backport-polkadot-stable2606-5#f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb"
+source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb#f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb"
 dependencies = [
  "frame-support",
  "frame-system",
@@ -8747,7 +8747,7 @@ dependencies = [
 [[package]]
 name = "pallet-ajuna-awesome-avatars"
 version = "0.15.0"
-source = "git+https://github.com/ajuna-network/ajuna-pallets.git?branch=aaa-stable-backport-polkadot-stable2606-5#f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb"
+source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb#f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -8767,7 +8767,7 @@ dependencies = [
 [[package]]
 name = "pallet-ajuna-awesome-avatars-benchmarking"
 version = "0.15.0"
-source = "git+https://github.com/ajuna-network/ajuna-pallets.git?branch=aaa-stable-backport-polkadot-stable2606-5#f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb"
+source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb#f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -8791,7 +8791,7 @@ dependencies = [
 [[package]]
 name = "pallet-ajuna-nft-transfer"
 version = "0.15.0"
-source = "git+https://github.com/ajuna-network/ajuna-pallets.git?branch=aaa-stable-backport-polkadot-stable2606-5#f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb"
+source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb#f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb"
 dependencies = [
  "frame-support",
  "frame-system",
@@ -8804,7 +8804,7 @@ dependencies = [
 [[package]]
 name = "pallet-ajuna-tournament"
 version = "0.15.0"
-source = "git+https://github.com/ajuna-network/ajuna-pallets.git?branch=aaa-stable-backport-polkadot-stable2606-5#f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb"
+source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb#f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb"
 dependencies = [
  "frame-support",
  "frame-system",
@@ -8869,7 +8869,7 @@ dependencies = [
 [[package]]
 name = "pallet-asset-registry"
 version = "0.0.1"
-source = "git+https://github.com/ajuna-network/integritee-pallets.git?branch=polkadot-stable2606-5#9366d829b219af2d0bf9239ec6593195cdc3410f"
+source = "git+https://github.com/ajuna-network/integritee-pallets.git?rev=9366d829b219af2d0bf9239ec6593195cdc3410f#9366d829b219af2d0bf9239ec6593195cdc3410f"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -19669,7 +19669,7 @@ dependencies = [
 [[package]]
 name = "xcm-primitives"
 version = "0.0.1"
-source = "git+https://github.com/ajuna-network/integritee-pallets.git?branch=polkadot-stable2606-5#9366d829b219af2d0bf9239ec6593195cdc3410f"
+source = "git+https://github.com/ajuna-network/integritee-pallets.git?rev=9366d829b219af2d0bf9239ec6593195cdc3410f#9366d829b219af2d0bf9239ec6593195cdc3410f"
 dependencies = [
  "frame-support",
  "sp-runtime",

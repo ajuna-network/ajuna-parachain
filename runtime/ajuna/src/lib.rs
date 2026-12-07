@@ -181,15 +181,10 @@ pub mod migrations {
 
 	/// Unreleased migrations. Add new ones here:
 	pub type Unreleased = (
-		cumulus_pallet_aura_ext::migration::MigrateV0ToV1<Runtime>,
 		// polkadot-stable2606: parachain-system v2 -> v3, xcmp-queue v5 -> v7.
 		cumulus_pallet_parachain_system::migration::Migration<Runtime>,
 		cumulus_pallet_xcmp_queue::migration::v6::MigrateV5ToV6<Runtime>,
 		cumulus_pallet_xcmp_queue::migration::v7::MigrateV6ToV7<Runtime>,
-		pallet_session::migrations::v1::MigrateV0ToV1<
-			Runtime,
-			pallet_session::migrations::v1::InitOffenceSeverity<Runtime>,
-		>,
 	);
 
 	/// Migrations/checks that do not need to be versioned and can run on every update.
@@ -1059,7 +1054,6 @@ mod benches {
 		[pallet_asset_conversion, AssetConversion]
 		[pallet_assets, Assets]
 		// [pallet_assets, PoolAssets] // writes to same file, wait for ommni bencher to fix this
-		[pallet_asset_conversion, AssetConversion]
 		[pallet_balances, Balances]
 		[pallet_collator_selection, CollatorSelection]
 		[pallet_collective, Council]
@@ -1315,6 +1309,12 @@ impl_runtime_apis! {
 	impl cumulus_primitives_core::CollectCollationInfo<Block> for Runtime {
 		fn collect_collation_info(header: &<Block as BlockT>::Header) -> cumulus_primitives_core::CollationInfo {
 			ParachainSystem::collect_collation_info(header)
+		}
+	}
+
+	impl cumulus_primitives_core::GetParachainInfo<Block> for Runtime {
+		fn parachain_id() -> cumulus_primitives_core::ParaId {
+			ParachainInfo::parachain_id()
 		}
 	}
 

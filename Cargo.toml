@@ -111,6 +111,8 @@ parachain-info                          = { version = "0.28.0", package = "stagi
 
 # ORML
 # ORML has no release for polkadot-stable2606 yet, use the ajuna fork until it has.
+# Not pinned to a `rev` (unlike the git deps below): the ajuna-pallets commit we use depends on
+# this branch, and a `rev` here would pull in a second `orml-vesting` copy.
 orml-traits = { git = "https://github.com/ajuna-network/open-runtime-module-library.git", branch = "polkadot-stable2606-5", default-features = false }
 orml-vesting = { git = "https://github.com/ajuna-network/open-runtime-module-library.git", branch = "polkadot-stable2606-5", default-features = false }
 orml-xcm = { git = "https://github.com/ajuna-network/open-runtime-module-library.git", branch = "polkadot-stable2606-5", default-features = false }
@@ -121,16 +123,18 @@ orml-xtokens = { git = "https://github.com/ajuna-network/open-runtime-module-lib
 ajuna-runtime = { path = "runtime/ajuna" }
 
 # Ajuna Pallets
-pallet-ajuna-affiliates                   = { git = "https://github.com/ajuna-network/ajuna-pallets.git", branch = "aaa-stable-backport-polkadot-stable2606-5", default-features = false }
-pallet-ajuna-awesome-avatars              = { git = "https://github.com/ajuna-network/ajuna-pallets.git", branch = "aaa-stable-backport-polkadot-stable2606-5", default-features = false }
-pallet-ajuna-awesome-avatars-benchmarking = { git = "https://github.com/ajuna-network/ajuna-pallets.git", branch = "aaa-stable-backport-polkadot-stable2606-5", default-features = false }
-pallet-ajuna-nft-transfer                 = { git = "https://github.com/ajuna-network/ajuna-pallets.git", branch = "aaa-stable-backport-polkadot-stable2606-5", default-features = false }
-pallet-ajuna-tournament                   = { git = "https://github.com/ajuna-network/ajuna-pallets.git", branch = "aaa-stable-backport-polkadot-stable2606-5", default-features = false }
-orml-pallets-benchmarking                 = { git = "https://github.com/ajuna-network/ajuna-pallets.git", branch = "aaa-stable-backport-polkadot-stable2606-5", default-features = false }
+# Pinned to a commit of branch `aaa-stable-backport-polkadot-stable2606-5`.
+pallet-ajuna-affiliates                   = { git = "https://github.com/ajuna-network/ajuna-pallets.git", rev = "f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb", default-features = false }
+pallet-ajuna-awesome-avatars              = { git = "https://github.com/ajuna-network/ajuna-pallets.git", rev = "f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb", default-features = false }
+pallet-ajuna-awesome-avatars-benchmarking = { git = "https://github.com/ajuna-network/ajuna-pallets.git", rev = "f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb", default-features = false }
+pallet-ajuna-nft-transfer                 = { git = "https://github.com/ajuna-network/ajuna-pallets.git", rev = "f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb", default-features = false }
+pallet-ajuna-tournament                   = { git = "https://github.com/ajuna-network/ajuna-pallets.git", rev = "f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb", default-features = false }
+orml-pallets-benchmarking                 = { git = "https://github.com/ajuna-network/ajuna-pallets.git", rev = "f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb", default-features = false }
 
 # integritee pallets (upstream is discontinued, maintained in the ajuna fork)
-pallet-asset-registry = { default-features = false, git = "https://github.com/ajuna-network/integritee-pallets.git", branch = "polkadot-stable2606-5" }
-xcm-primitives = { default-features = false, git = "https://github.com/ajuna-network/integritee-pallets.git", branch = "polkadot-stable2606-5" }
+# Pinned to a commit of branch `polkadot-stable2606-5`.
+pallet-asset-registry = { default-features = false, git = "https://github.com/ajuna-network/integritee-pallets.git", rev = "9366d829b219af2d0bf9239ec6593195cdc3410f" }
+xcm-primitives = { default-features = false, git = "https://github.com/ajuna-network/integritee-pallets.git", rev = "9366d829b219af2d0bf9239ec6593195cdc3410f" }
 
 [profile.production]
 codegen-units = 1

@@ -11,11 +11,13 @@ on:
       - "rust-toolchain.toml"
       - "rustfmt.toml"
       - ".github/workflows/*.yml"
+      - ".github/workflows/runtimes-matrix.json"
+      - ".github/actions/**"
   push:
     branches:
       - develop
     tags:
-      - v[0-9]+.[0-9]+.[0-9]
+      - v[0-9]+.[0-9]+.[0-9]+
       # Matches tags containing an arbitrary suffix starting with '-'.
       - v[0-9]+.[0-9]+.[0-9]+-*
 
@@ -129,6 +131,7 @@ jobs:
           BUILD_OPTS: "--features on-chain-release-build"
         with:
           image: paritytech/srtool
+          tag: 1.93.0
           chain: ${{ matrix.runtime }}
           runtime_dir: runtime/${{ matrix.runtime }}
           profile: "production"
@@ -266,7 +269,7 @@ jobs:
     name: Publish Release
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-22.04
-    needs: [ build-binary ]
+    needs: [ build-binary, build-runtimes ]
     outputs:
       release_url: ${{ steps.create-release.outputs.html_url }}
       asset_upload_url: ${{ steps.create-release.outputs.upload_url }}

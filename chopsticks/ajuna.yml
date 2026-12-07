@@ -2,7 +2,7 @@
 # But we should wait until we have the governance pallets included because this will change this config.
 endpoint:
   - wss://ajuna.public.curie.radiumblock.co/ws
-  - wss://ajuna.ibp.network
+  - wss://rpc-para.ajuna.network
   - wss://ajuna.dotters.network
 
 mock-signature-host: true

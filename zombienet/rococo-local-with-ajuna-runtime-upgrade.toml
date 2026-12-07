@@ -34,6 +34,8 @@ ws_port = 9977
 
 [[parachains]]
 id = 2000
+# Without an explicit chain, zombienet >= v1.3.141 asks the collator for the `local` chain.
+chain = "ajuna-rococo-local"
 addToGenesis = true
 cumulus_based = true
 

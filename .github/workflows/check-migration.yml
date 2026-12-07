@@ -36,7 +36,6 @@ jobs:
 
   check-migrations:
     needs: [ runtime-matrix ]
-    continue-on-error: true
     runs-on: ubuntu-22.04
     strategy:
       matrix:

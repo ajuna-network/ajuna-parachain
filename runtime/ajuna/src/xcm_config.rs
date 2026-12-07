@@ -182,7 +182,7 @@ pub type LocalFungiblesTransactor = FungiblesAdapter<
 
 /// Means for transacting reserved fungible assets.
 /// AsAssetLocation uses pallet_asset_registry to convert between AssetId and Location.
-/// This will be used for ROC/KSM/DOT derivatives through pallet AssetRegistry
+/// This will be used for DOT derivatives through pallet AssetRegistry
 pub type ReservedFungiblesTransactor = FungiblesAdapter<
 	// Use this fungibles implementation:
 	Assets,
@@ -345,6 +345,7 @@ parameter_types! {
 	pub const MaxAssetsIntoHolding: u32 = 64;
 	pub NativePerSecond: (AssetId, u128,u128) = (Location::new(0,Here).into(), AJUN * 70, 0u128);
 	pub NativeAliasPerSecond: (AssetId, u128,u128) = (Location::new(0,[AJUN_GENERAL_KEY]).into(), AJUN * 70, 0u128);
+	// Raw DOT plancks per second of weight: 7e13 planck/s (DOT has 10 decimals), NOT 70 DOT.
 	pub RelayNativePerSecond: (AssetId, u128,u128) = (Location::new(1,Here).into(), AJUN * 70, 0u128);
 	// Weight for one XCM operation.
 	pub UnitWeightCost: Weight = Weight::from_parts(1_000_000u64, DEFAULT_PROOF_SIZE);
@@ -368,7 +369,10 @@ parameter_types! {
 pub type TrustedTeleporters = (Case<AssetHubTrustedTeleporter>,);
 
 // This is only the xcm config. XCMs transferring assets that are not
-// registered in the AssetRegistry will fail and trap the asset.
+// registered in the AssetRegistry will fail: `ReserveAssetDeposited` mints the assets
+// up front via the `AssetTransactor`, which fails with `AssetNotFound` for unregistered
+// assets. Nothing is trapped here; the funds remain in this chain's sovereign account on
+// the reserve chain.
 type Reserves = (
 	// Relay chain (DOT) from Asset Hub
 	Case<RelayChainNativeAssetFromAssetHub>,
@@ -497,11 +501,6 @@ impl cumulus_pallet_xcmp_queue::Config for Runtime {
 	type ControllerOriginConverter = XcmOriginToTransactDispatchOrigin;
 	type PriceForSiblingDelivery = NoPriceForMessageDelivery<ParaId>;
 	type WeightInfo = weights::cumulus_pallet_xcmp_queue::WeightInfo<Runtime>;
-}
-
-impl cumulus_pallet_xcmp_queue::migration::v5::V5Config for Runtime {
-	// This must be the same as the `ChannelInfo` from the `Config`:
-	type ChannelList = ParachainSystem;
 }
 
 /// Copied from moonbeam: https://github.com/PureStake/moonbeam/blob/095031d171b0c163e5649ee35acbc36eef681a82/primitives/xcm/src/ethereum_xcm.rs#L34
