@@ -49,6 +49,8 @@ jobs:
         uses: arduino/setup-protoc@v1
         with:
           version: "3.6.1"
+          # Unauthenticated GitHub API calls hit the shared runner rate limit.
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Download try-runtime-cli
         run: |
