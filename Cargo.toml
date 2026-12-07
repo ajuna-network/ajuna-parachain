@@ -17,14 +17,8 @@ members = [
 
 [workspace.dependencies]
 # General
-async-trait = { version = "0.1.74" }
-clap        = { version = "4.5.1", default-features = false }
-color-print = { version = "0.3.5" }
 color-eyre = { version = "0.6.3", default-features = false }
-futures     = { version = "0.3.28", default-features = false }
 hex-literal = { version = "0.4.1", default-features = false }
-hex         = { version = "0.4.3", default-features = false }
-jsonrpsee   = { version = "0.24.8", default-features = false }
 log         = { version = "0.4.17", default-features = false }
 # num-traits feature needed for dex integer sq root:
 primitive-types = { version = "0.12.1", default-features = false, features = ["codec", "num-traits", "scale-info"] }
@@ -37,45 +31,10 @@ parity-scale-codec = { version = "3.0.0", default-features = false }
 scale-info         = { version = "2.1.1", default-features = false }
 
 # Node (client)
-cumulus-client-cli                     = { version = "0.35.0" }
-cumulus-client-collator                = { version = "0.35.0" }
-cumulus-client-consensus-aura          = { version = "0.35.0" }
-cumulus-client-consensus-common        = { version = "0.35.0" }
-cumulus-client-consensus-relay-chain   = { version = "0.35.0" }
-cumulus-client-network                 = { version = "0.35.0", default-features = false }
-cumulus-client-parachain-inherent      = { version = "0.29.0" }
-cumulus-client-service                 = { version = "0.40.0", default-features = false }
-cumulus-primitives-parachain-inherent  = { version = "0.26.0", default-features = false }
-cumulus-relay-chain-interface          = { version = "0.35.0" }
-frame-benchmarking-cli                 = { version = "62.0.0" }
-pallet-transaction-payment-rpc         = { version = "52.0.0" }
-polkadot-cli                           = { version = "40.0.0" }
 polkadot-omni-node-lib                 = { version = "0.22.0" }
-polkadot-primitives                    = { version = "25.0.0", default-features = false }
-sc-basic-authorship                    = { version = "0.58.0" }
 sc-chain-spec                          = { version = "54.0.0" }
 sc-cli                                 = { version = "0.64.0" }
-sc-client-api                          = { version = "49.0.0" }
-sc-consensus                           = { version = "0.60.0" }
-sc-executor                            = { version = "0.50.0" }
-sc-network                             = { version = "0.61.0" }
-sc-network-sync                        = { version = "0.60.0" }
-sc-offchain                            = { version = "56.0.0" }
-sc-rpc                                 = { version = "57.0.0" }
-sc-service                             = { version = "0.63.0" }
-sc-sysinfo                             = { version = "50.0.0" }
-sc-telemetry                           = { version = "33.0.0" }
-sc-tracing                             = { version = "49.0.0" }
-sc-transaction-pool                    = { version = "49.0.0" }
-sc-transaction-pool-api                = { version = "48.0.0" }
-sp-blockchain                          = { version = "46.0.1" }
-sp-consensus                           = { version = "0.49.0", default-features = false }
-sp-keystore                            = { version = "0.49.0", default-features = false }
-sp-timestamp                           = { version = "43.0.0", default-features = false }
 substrate-build-script-utils           = { version = "11.0.3" }
-substrate-frame-rpc-system             = { version = "56.0.0" }
-substrate-prometheus-endpoint          = { version = "0.17.7" }
-substrate-state-trie-migration-rpc     = { version = "55.0.0" }
 
 # Substrate
 assets-common                              = { version = "0.41.0", default-features = false }
