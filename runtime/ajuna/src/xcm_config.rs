@@ -625,14 +625,15 @@ mod tests {
 
 	const RELAY_ASSET_ID: u32 = 0;
 
-	fn new_test_ext() -> sp_io::TestExternalities {
+	fn new_test_ext(min_balance: Balance) -> sp_io::TestExternalities {
 		let storage = frame_system::GenesisConfig::<Runtime>::default().build_storage().unwrap();
 		let mut ext = sp_io::TestExternalities::new(storage);
 		ext.execute_with(|| {
 			// Same setup as on Ajuna mainnet: DOT is asset 0, a reserve asset in the registry.
 			let root = RuntimeOrigin::root();
 			let admin = sp_runtime::MultiAddress::Id(TreasuryAccount::get());
-			Assets::force_create(root.clone(), RELAY_ASSET_ID.into(), admin, true, 1).unwrap();
+			Assets::force_create(root.clone(), RELAY_ASSET_ID.into(), admin, true, min_balance)
+				.unwrap();
 			AssetRegistry::register_reserve_asset(root, RELAY_ASSET_ID, Location::parent())
 				.unwrap();
 		});
@@ -647,7 +648,7 @@ mod tests {
 
 	#[test]
 	fn relay_native_xcm_fees_go_to_treasury() {
-		new_test_ext().execute_with(|| {
+		new_test_ext(1).execute_with(|| {
 			XcmFeesTo32ByteAccount::<ReservedFungiblesTransactor, AccountId, TreasuryAccount>::take_revenue(
 				relay_fees_in_holding(1_000),
 			);
@@ -658,8 +659,30 @@ mod tests {
 	}
 
 	#[test]
+	fn relay_native_xcm_fees_below_min_balance_are_burnt_until_treasury_holds_dot() {
+		new_test_ext(100).execute_with(|| {
+			type FeesToTreasury =
+				XcmFeesTo32ByteAccount<ReservedFungiblesTransactor, AccountId, TreasuryAccount>;
+
+			// The treasury has no DOT account yet, dust cannot create it: burnt.
+			FeesToTreasury::take_revenue(relay_fees_in_holding(50));
+			assert_eq!(Assets::balance(RELAY_ASSET_ID, TreasuryAccount::get()), 0);
+			assert_eq!(Assets::total_issuance(RELAY_ASSET_ID), 0);
+
+			// Enough to create the account.
+			FeesToTreasury::take_revenue(relay_fees_in_holding(100));
+			assert_eq!(Assets::balance(RELAY_ASSET_ID, TreasuryAccount::get()), 100);
+
+			// Now small amounts are deposited too.
+			FeesToTreasury::take_revenue(relay_fees_in_holding(50));
+			assert_eq!(Assets::balance(RELAY_ASSET_ID, TreasuryAccount::get()), 150);
+			assert_eq!(Assets::total_issuance(RELAY_ASSET_ID), 150);
+		});
+	}
+
+	#[test]
 	fn undepositable_xcm_fees_are_burnt() {
-		new_test_ext().execute_with(|| {
+		new_test_ext(1).execute_with(|| {
 			// `LocalFungiblesTransactor` does not handle DOT (this was the fee config before), the
 			// fees are dropped without changing the total issuance.
 			XcmFeesTo32ByteAccount::<LocalFungiblesTransactor, AccountId, TreasuryAccount>::take_revenue(
