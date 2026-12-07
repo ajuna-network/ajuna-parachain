@@ -1,0 +1,29 @@
+name: Install solc and resolc
+description: >
+  Installs the Solidity compiler (solc) and the revive compiler (resolc), which the
+  `runtime-benchmarks` feature needs to build the `pallet-revive` fixtures. Both binaries are
+  checked against their published SHA256 checksums.
+
+runs:
+  using: composite
+  steps:
+    - name: Install solc and resolc
+      shell: bash
+      env:
+        # https://binaries.soliditylang.org/linux-amd64/list.json
+        SOLC_URL: https://binaries.soliditylang.org/linux-amd64/solc-linux-amd64-v0.8.30+commit.73712a01
+        SOLC_SHA256: f3e987dc6ecebd4bd350c48edcbc320b46cf9e3109bd3fc3d88f1acaf4c428f7
+        # checksums.txt of https://github.com/paritytech/revive/releases/tag/v1.0.0
+        RESOLC_URL: https://github.com/paritytech/revive/releases/download/v1.0.0/resolc-x86_64-unknown-linux-musl
+        RESOLC_SHA256: e626ba7a1a0d26828c14713781b0082ececc9a0fbfe984f11f0d93d66bbd7806
+      run: |
+        bin="$HOME/.local/bin"
+        mkdir -p "$bin"
+        curl -sSfL "$SOLC_URL" -o "$bin/solc"
+        curl -sSfL "$RESOLC_URL" -o "$bin/resolc"
+        echo "$SOLC_SHA256  $bin/solc" | sha256sum --check --strict
+        echo "$RESOLC_SHA256  $bin/resolc" | sha256sum --check --strict
+        chmod +x "$bin/solc" "$bin/resolc"
+        echo "$bin" >> "$GITHUB_PATH"
+        "$bin/solc" --version
+        "$bin/resolc" --version
