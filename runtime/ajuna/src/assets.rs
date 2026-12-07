@@ -239,7 +239,7 @@ parameter_types! {
 	pub const Native: NativeOrWithId<u32> = NativeOrWithId::Native;
 	// we charge no fee for liquidity withdrawal
 	pub const LiquidityWithdrawalFee: Permill = Permill::from_perthousand(0);
-	pub LpFee: Permill = Permill::from_rational(3u32, 1_000u32);
+	pub const LpFee: Permill = Permill::from_perthousand(3);
 }
 
 ord_parameter_types! {

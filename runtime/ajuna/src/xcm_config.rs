@@ -334,10 +334,10 @@ pub type Traders = (
 		NativeAliasPerSecond,
 		XcmFeesTo32ByteAccount<LocalNativeTransactor, AccountId, TreasuryAccount>,
 	>,
-	// for KSM aka RelayNative
+	// for DOT aka RelayNative, which is a reserve asset registered in the `AssetRegistry`
 	FixedRateOfFungible<
 		RelayNativePerSecond,
-		XcmFeesTo32ByteAccount<LocalFungiblesTransactor, AccountId, TreasuryAccount>,
+		XcmFeesTo32ByteAccount<ReservedFungiblesTransactor, AccountId, TreasuryAccount>,
 	>,
 );
 
@@ -612,4 +612,62 @@ impl orml_xtokens::Config for Runtime {
 	type ReserveProvider = AbsoluteAndRelativeReserve<SelfLocationAbsolute>;
 	type RateLimiter = ();
 	type RateLimiterId = ();
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+	use crate::{Runtime, RuntimeOrigin};
+	use frame_support::traits::fungibles::Inspect;
+	use sp_runtime::BuildStorage;
+	use xcm_builder::TakeRevenue;
+	use xcm_executor::traits::TransactAsset;
+
+	const RELAY_ASSET_ID: u32 = 0;
+
+	fn new_test_ext() -> sp_io::TestExternalities {
+		let storage = frame_system::GenesisConfig::<Runtime>::default().build_storage().unwrap();
+		let mut ext = sp_io::TestExternalities::new(storage);
+		ext.execute_with(|| {
+			// Same setup as on Ajuna mainnet: DOT is asset 0, a reserve asset in the registry.
+			let root = RuntimeOrigin::root();
+			let admin = sp_runtime::MultiAddress::Id(TreasuryAccount::get());
+			Assets::force_create(root.clone(), RELAY_ASSET_ID.into(), admin, true, 1).unwrap();
+			AssetRegistry::register_reserve_asset(root, RELAY_ASSET_ID, Location::parent())
+				.unwrap();
+		});
+		ext
+	}
+
+	fn relay_fees_in_holding(amount: u128) -> xcm_executor::AssetsInHolding {
+		let context = XcmContext::with_message_id([0; 32]);
+		ReservedFungiblesTransactor::mint_asset(&(Location::parent(), amount).into(), &context)
+			.expect("DOT is handled by the reserve transactor")
+	}
+
+	#[test]
+	fn relay_native_xcm_fees_go_to_treasury() {
+		new_test_ext().execute_with(|| {
+			XcmFeesTo32ByteAccount::<ReservedFungiblesTransactor, AccountId, TreasuryAccount>::take_revenue(
+				relay_fees_in_holding(1_000),
+			);
+
+			assert_eq!(Assets::balance(RELAY_ASSET_ID, TreasuryAccount::get()), 1_000);
+			assert_eq!(Assets::total_issuance(RELAY_ASSET_ID), 1_000);
+		});
+	}
+
+	#[test]
+	fn undepositable_xcm_fees_are_burnt() {
+		new_test_ext().execute_with(|| {
+			// `LocalFungiblesTransactor` does not handle DOT (this was the fee config before), the
+			// fees are dropped without changing the total issuance.
+			XcmFeesTo32ByteAccount::<LocalFungiblesTransactor, AccountId, TreasuryAccount>::take_revenue(
+				relay_fees_in_holding(1_000),
+			);
+
+			assert_eq!(Assets::balance(RELAY_ASSET_ID, TreasuryAccount::get()), 0);
+			assert_eq!(Assets::total_issuance(RELAY_ASSET_ID), 0);
+		});
+	}
 }

@@ -8631,7 +8631,7 @@ dependencies = [
 [[package]]
 name = "orml-traits"
 version = "1.5.0"
-source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?branch=polkadot-stable2606-5#1542a353e325427e52f4330feb2b9986490879b4"
+source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?branch=polkadot-stable2606-5#412d02e89fa5e152286155f31c38556efc4426b6"
 dependencies = [
  "frame-support",
  "impl-trait-for-tuples",
@@ -8651,7 +8651,7 @@ dependencies = [
 [[package]]
 name = "orml-utilities"
 version = "1.5.0"
-source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?branch=polkadot-stable2606-5#1542a353e325427e52f4330feb2b9986490879b4"
+source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?branch=polkadot-stable2606-5#412d02e89fa5e152286155f31c38556efc4426b6"
 dependencies = [
  "frame-support",
  "parity-scale-codec",
@@ -8666,7 +8666,7 @@ dependencies = [
 [[package]]
 name = "orml-vesting"
 version = "1.5.0"
-source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?branch=polkadot-stable2606-5#1542a353e325427e52f4330feb2b9986490879b4"
+source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?branch=polkadot-stable2606-5#412d02e89fa5e152286155f31c38556efc4426b6"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -8682,7 +8682,7 @@ dependencies = [
 [[package]]
 name = "orml-xcm"
 version = "1.5.0"
-source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?branch=polkadot-stable2606-5#1542a353e325427e52f4330feb2b9986490879b4"
+source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?branch=polkadot-stable2606-5#412d02e89fa5e152286155f31c38556efc4426b6"
 dependencies = [
  "frame-support",
  "frame-system",
@@ -8696,7 +8696,7 @@ dependencies = [
 [[package]]
 name = "orml-xcm-support"
 version = "1.5.0"
-source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?branch=polkadot-stable2606-5#1542a353e325427e52f4330feb2b9986490879b4"
+source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?branch=polkadot-stable2606-5#412d02e89fa5e152286155f31c38556efc4426b6"
 dependencies = [
  "frame-support",
  "orml-traits",
@@ -8710,7 +8710,7 @@ dependencies = [
 [[package]]
 name = "orml-xtokens"
 version = "1.5.0"
-source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?branch=polkadot-stable2606-5#1542a353e325427e52f4330feb2b9986490879b4"
+source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?branch=polkadot-stable2606-5#412d02e89fa5e152286155f31c38556efc4426b6"
 dependencies = [
  "frame-support",
  "frame-system",
