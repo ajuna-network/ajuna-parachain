@@ -8577,7 +8577,7 @@ dependencies = [
 [[package]]
 name = "orml-pallets-benchmarking"
 version = "0.15.0"
-source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb#f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb"
+source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=db85f2333a3c01409adf023614dc6fad79d63792#db85f2333a3c01409adf023614dc6fad79d63792"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -8594,7 +8594,7 @@ dependencies = [
 [[package]]
 name = "orml-traits"
 version = "1.5.0"
-source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?branch=polkadot-stable2606-5#ebe6a390ff8f1670a0bd21c7c822609934b8ddea"
+source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?rev=ebe6a390ff8f1670a0bd21c7c822609934b8ddea#ebe6a390ff8f1670a0bd21c7c822609934b8ddea"
 dependencies = [
  "frame-support",
  "impl-trait-for-tuples",
@@ -8614,7 +8614,7 @@ dependencies = [
 [[package]]
 name = "orml-utilities"
 version = "1.5.0"
-source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?branch=polkadot-stable2606-5#ebe6a390ff8f1670a0bd21c7c822609934b8ddea"
+source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?rev=ebe6a390ff8f1670a0bd21c7c822609934b8ddea#ebe6a390ff8f1670a0bd21c7c822609934b8ddea"
 dependencies = [
  "frame-support",
  "parity-scale-codec",
@@ -8629,7 +8629,7 @@ dependencies = [
 [[package]]
 name = "orml-vesting"
 version = "1.5.0"
-source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?branch=polkadot-stable2606-5#ebe6a390ff8f1670a0bd21c7c822609934b8ddea"
+source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?rev=ebe6a390ff8f1670a0bd21c7c822609934b8ddea#ebe6a390ff8f1670a0bd21c7c822609934b8ddea"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -8645,7 +8645,7 @@ dependencies = [
 [[package]]
 name = "orml-xcm"
 version = "1.5.0"
-source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?branch=polkadot-stable2606-5#ebe6a390ff8f1670a0bd21c7c822609934b8ddea"
+source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?rev=ebe6a390ff8f1670a0bd21c7c822609934b8ddea#ebe6a390ff8f1670a0bd21c7c822609934b8ddea"
 dependencies = [
  "frame-support",
  "frame-system",
@@ -8659,7 +8659,7 @@ dependencies = [
 [[package]]
 name = "orml-xcm-support"
 version = "1.5.0"
-source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?branch=polkadot-stable2606-5#ebe6a390ff8f1670a0bd21c7c822609934b8ddea"
+source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?rev=ebe6a390ff8f1670a0bd21c7c822609934b8ddea#ebe6a390ff8f1670a0bd21c7c822609934b8ddea"
 dependencies = [
  "frame-support",
  "orml-traits",
@@ -8673,7 +8673,7 @@ dependencies = [
 [[package]]
 name = "orml-xtokens"
 version = "1.5.0"
-source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?branch=polkadot-stable2606-5#ebe6a390ff8f1670a0bd21c7c822609934b8ddea"
+source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?rev=ebe6a390ff8f1670a0bd21c7c822609934b8ddea#ebe6a390ff8f1670a0bd21c7c822609934b8ddea"
 dependencies = [
  "frame-support",
  "frame-system",
@@ -8734,7 +8734,7 @@ dependencies = [
 [[package]]
 name = "pallet-ajuna-affiliates"
 version = "0.15.0"
-source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb#f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb"
+source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=db85f2333a3c01409adf023614dc6fad79d63792#db85f2333a3c01409adf023614dc6fad79d63792"
 dependencies = [
  "frame-support",
  "frame-system",
@@ -8747,7 +8747,7 @@ dependencies = [
 [[package]]
 name = "pallet-ajuna-awesome-avatars"
 version = "0.15.0"
-source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb#f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb"
+source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=db85f2333a3c01409adf023614dc6fad79d63792#db85f2333a3c01409adf023614dc6fad79d63792"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -8767,7 +8767,7 @@ dependencies = [
 [[package]]
 name = "pallet-ajuna-awesome-avatars-benchmarking"
 version = "0.15.0"
-source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb#f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb"
+source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=db85f2333a3c01409adf023614dc6fad79d63792#db85f2333a3c01409adf023614dc6fad79d63792"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -8791,7 +8791,7 @@ dependencies = [
 [[package]]
 name = "pallet-ajuna-nft-transfer"
 version = "0.15.0"
-source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb#f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb"
+source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=db85f2333a3c01409adf023614dc6fad79d63792#db85f2333a3c01409adf023614dc6fad79d63792"
 dependencies = [
  "frame-support",
  "frame-system",
@@ -8804,7 +8804,7 @@ dependencies = [
 [[package]]
 name = "pallet-ajuna-tournament"
 version = "0.15.0"
-source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb#f6446e2f9be6cfb6ed1a1a774de12bafd6743cbb"
+source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=db85f2333a3c01409adf023614dc6fad79d63792#db85f2333a3c01409adf023614dc6fad79d63792"
 dependencies = [
  "frame-support",
  "frame-system",
