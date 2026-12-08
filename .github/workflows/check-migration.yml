@@ -46,9 +46,10 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install Protoc
-        uses: arduino/setup-protoc@v1
+        uses: arduino/setup-protoc@v3
         with:
-          version: "3.6.1"
+          # Unauthenticated GitHub API calls hit the shared runner rate limit.
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Download try-runtime-cli
         run: |

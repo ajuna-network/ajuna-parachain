@@ -21,14 +21,17 @@
 
 mod chain_spec;
 
-use polkadot_omni_node_lib::{CliConfig as CliConfigT, NODE_VERSION, RunConfig, run};
+use polkadot_omni_node_lib::{CliConfig as CliConfigT, RunConfig, run};
 
 struct CliConfig;
 
 impl CliConfigT for CliConfig {
 	fn impl_version() -> String {
+		// Report the Ajuna node version (workspace version), not the version of the polkadot-sdk
+		// node the omni-node-lib was released with.
+		let version = env!("CARGO_PKG_VERSION");
 		let commit_hash = env!("SUBSTRATE_CLI_COMMIT_HASH");
-		format!("{NODE_VERSION}-{commit_hash}")
+		format!("{version}-{commit_hash}")
 	}
 
 	fn author() -> String {

@@ -56,6 +56,13 @@ jobs:
 
       - name: Install Protoc
         uses: arduino/setup-protoc@v3
+        with:
+          # Unauthenticated GitHub API calls hit the shared runner rate limit.
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+
+      # librocksdb-sys (bindgen) needs libclang, which the runner image does not always provide.
+      - name: Install libclang
+        run: sudo apt-get update && sudo apt-get install -y libclang-dev clang
 
       - name: Fetch cache
         uses: Swatinem/rust-cache@v2
@@ -148,6 +155,13 @@ jobs:
 
       - name: Install Protoc
         uses: arduino/setup-protoc@v3
+        with:
+          # Unauthenticated GitHub API calls hit the shared runner rate limit.
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+
+      # librocksdb-sys (bindgen) needs libclang, which the runner image does not always provide.
+      - name: Install libclang
+        run: sudo apt-get update && sudo apt-get install -y libclang-dev clang
 
       - name: Fetch cache
         uses: Swatinem/rust-cache@v2
@@ -176,6 +190,13 @@ jobs:
 
       - name: Install Protoc
         uses: arduino/setup-protoc@v3
+        with:
+          # Unauthenticated GitHub API calls hit the shared runner rate limit.
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+
+      # librocksdb-sys (bindgen) needs libclang, which the runner image does not always provide.
+      - name: Install libclang
+        run: sudo apt-get update && sudo apt-get install -y libclang-dev clang
 
       - name: Fetch cache
         uses: Swatinem/rust-cache@v2
@@ -198,7 +219,7 @@ jobs:
       matrix:
         binary: [ ajuna-node ]
     env:
-      ZOMBIENET_VERSION: v1.3.116
+      ZOMBIENET_VERSION: v1.3.141
     steps:
       - uses: actions/checkout@v4
         with:
