@@ -193,13 +193,18 @@ impl<T: frame_system::Config> cumulus_pallet_xcmp_queue::WeightInfo for WeightIn
 			.saturating_add(T::DbWeight::get().reads(1))
 			.saturating_add(T::DbWeight::get().writes(1))
 	}
-	fn take_first_concatenated_xcm() -> Weight {
+	// Taken from the asset-hub-westend weights of polkadot-stable2606-5, like the rest of this file
+	// is taken from a system parachain.
+	/// The range of component `n` is `[0, 92]`.
+	fn take_first_concatenated_xcm(n: u32, ) -> Weight {
 		// Proof Size summary in bytes:
 		//  Measured:  `0`
 		//  Estimated: `0`
-		// Minimum execution time: 6_780_000 picoseconds.
-		Weight::from_parts(6_940_000, 0)
+		// Minimum execution time: 2_043_000 picoseconds.
+		Weight::from_parts(2_422_918, 0)
 			.saturating_add(Weight::from_parts(0, 0))
+			// Standard Error: 141
+			.saturating_add(Weight::from_parts(18_201, 0).saturating_mul(n.into()))
 	}
 	/// Storage: UNKNOWN KEY `0x7b3237373ffdfeb1cab4222e3b520d6b345d8e88afa015075c945637c07e8f20` (r:1 w:1)
 	/// Proof: UNKNOWN KEY `0x7b3237373ffdfeb1cab4222e3b520d6b345d8e88afa015075c945637c07e8f20` (r:1 w:1)

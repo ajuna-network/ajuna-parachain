@@ -24,7 +24,6 @@ use super::{
 use crate::weights;
 use core::marker::PhantomData;
 use cumulus_primitives_core::{AggregateMessageOrigin, GlobalConsensus, ParaId};
-use cumulus_primitives_utility::XcmFeesTo32ByteAccount;
 use frame_support::{
 	pallet_prelude::{Get, PalletInfoAccess, Weight},
 	parameter_types,
@@ -34,11 +33,9 @@ use frame_support::{
 	},
 };
 use frame_system::EnsureRoot;
-use orml_traits::{
-	location::{RelativeReserveProvider, Reserve},
-	parameter_type_with_key,
-};
+use orml_traits::{location::Reserve, parameter_type_with_key};
 use orml_xcm_support::IsNativeConcrete;
+use orml_xtokens::RelativeReserveProvider;
 use pallet_xcm::XcmPassthrough;
 use parachains_common::{AssetIdForTrustBackedAssets, message_queue::ParaIdToSibling};
 use parity_scale_codec::{Decode, DecodeWithMemTracking, Encode, MaxEncodedLen};
@@ -46,7 +43,7 @@ use polkadot_parachain_primitives::primitives::Sibling;
 use polkadot_runtime_common::xcm_sender::NoPriceForMessageDelivery;
 use scale_info::TypeInfo;
 use sp_core::ConstU32;
-use sp_runtime::{RuntimeDebug, traits::Convert};
+use sp_runtime::traits::Convert;
 use sp_std::{
 	convert::{From, Into},
 	prelude::*,
@@ -81,7 +78,7 @@ parameter_types! {
 	PartialEq,
 	Copy,
 	Clone,
-	RuntimeDebug,
+	Debug,
 	PartialOrd,
 	Ord,
 	TypeInfo,
@@ -185,7 +182,7 @@ pub type LocalFungiblesTransactor = FungiblesAdapter<
 
 /// Means for transacting reserved fungible assets.
 /// AsAssetLocation uses pallet_asset_registry to convert between AssetId and Location.
-/// This will be used for ROC/KSM/DOT derivatives through pallet AssetRegistry
+/// This will be used for DOT derivatives through pallet AssetRegistry
 pub type ReservedFungiblesTransactor = FungiblesAdapter<
 	// Use this fungibles implementation:
 	Assets,
@@ -301,6 +298,31 @@ impl Contains<(Location, Vec<Asset>)> for OnlyTeleportNative {
 	}
 }
 
+/// A `TakeRevenue` implementation that deposits the collected XCM fees to a 32 byte account.
+///
+/// Replacement for `cumulus_primitives_utility::XcmFeesTo32ByteAccount`, which was removed from
+/// the polkadot-sdk in polkadot-stable2603.
+pub struct XcmFeesTo32ByteAccount<FungiblesMutateAdapter, AccountId, ReceiverAccount>(
+	PhantomData<(FungiblesMutateAdapter, AccountId, ReceiverAccount)>,
+);
+impl<
+	FungiblesMutateAdapter: xcm_executor::traits::TransactAsset,
+	AccountId: Clone + Into<[u8; 32]>,
+	ReceiverAccount: Get<AccountId>,
+> xcm_builder::TakeRevenue
+	for XcmFeesTo32ByteAccount<FungiblesMutateAdapter, AccountId, ReceiverAccount>
+{
+	fn take_revenue(revenue: xcm_executor::AssetsInHolding) {
+		let receiver: Location =
+			AccountId32 { network: None, id: ReceiverAccount::get().into() }.into();
+		for holding in revenue.into_per_asset_holdings() {
+			if let Err((_, e)) = FungiblesMutateAdapter::deposit_asset(holding, &receiver, None) {
+				log::debug!(target: "xcm", "failed to deposit xcm fee revenue: {:?}", e);
+			}
+		}
+	}
+}
+
 pub type Traders = (
 	// for AJUN
 	FixedRateOfFungible<
@@ -312,10 +334,10 @@ pub type Traders = (
 		NativeAliasPerSecond,
 		XcmFeesTo32ByteAccount<LocalNativeTransactor, AccountId, TreasuryAccount>,
 	>,
-	// for KSM aka RelayNative
+	// for DOT aka RelayNative, which is a reserve asset registered in the `AssetRegistry`
 	FixedRateOfFungible<
 		RelayNativePerSecond,
-		XcmFeesTo32ByteAccount<LocalFungiblesTransactor, AccountId, TreasuryAccount>,
+		XcmFeesTo32ByteAccount<ReservedFungiblesTransactor, AccountId, TreasuryAccount>,
 	>,
 );
 
@@ -323,6 +345,7 @@ parameter_types! {
 	pub const MaxAssetsIntoHolding: u32 = 64;
 	pub NativePerSecond: (AssetId, u128,u128) = (Location::new(0,Here).into(), AJUN * 70, 0u128);
 	pub NativeAliasPerSecond: (AssetId, u128,u128) = (Location::new(0,[AJUN_GENERAL_KEY]).into(), AJUN * 70, 0u128);
+	// Raw DOT plancks per second of weight: 7e13 planck/s (DOT has 10 decimals), NOT 70 DOT.
 	pub RelayNativePerSecond: (AssetId, u128,u128) = (Location::new(1,Here).into(), AJUN * 70, 0u128);
 	// Weight for one XCM operation.
 	pub UnitWeightCost: Weight = Weight::from_parts(1_000_000u64, DEFAULT_PROOF_SIZE);
@@ -346,7 +369,10 @@ parameter_types! {
 pub type TrustedTeleporters = (Case<AssetHubTrustedTeleporter>,);
 
 // This is only the xcm config. XCMs transferring assets that are not
-// registered in the AssetRegistry will fail and trap the asset.
+// registered in the AssetRegistry will fail: `ReserveAssetDeposited` mints the assets
+// up front via the `AssetTransactor`, which fails with `AssetNotFound` for unregistered
+// assets. Nothing is trapped here; the funds remain in this chain's sovereign account on
+// the reserve chain.
 type Reserves = (
 	// Relay chain (DOT) from Asset Hub
 	Case<RelayChainNativeAssetFromAssetHub>,
@@ -394,7 +420,6 @@ impl xcm_executor::Config for XcmConfig {
 	type AssetTrap = PolkadotXcm;
 	type AssetLocker = ();
 	type AssetExchanger = ();
-	type AssetClaims = PolkadotXcm;
 	type SubscriptionService = PolkadotXcm;
 	type PalletInstancesInfo = crate::AllPalletsWithSystem;
 	type MaxAssetsIntoHolding = MaxAssetsIntoHolding;
@@ -476,11 +501,6 @@ impl cumulus_pallet_xcmp_queue::Config for Runtime {
 	type ControllerOriginConverter = XcmOriginToTransactDispatchOrigin;
 	type PriceForSiblingDelivery = NoPriceForMessageDelivery<ParaId>;
 	type WeightInfo = weights::cumulus_pallet_xcmp_queue::WeightInfo<Runtime>;
-}
-
-impl cumulus_pallet_xcmp_queue::migration::v5::V5Config for Runtime {
-	// This must be the same as the `ChannelInfo` from the `Config`:
-	type ChannelList = ParachainSystem;
 }
 
 /// Copied from moonbeam: https://github.com/PureStake/moonbeam/blob/095031d171b0c163e5649ee35acbc36eef681a82/primitives/xcm/src/ethereum_xcm.rs#L34
@@ -591,4 +611,85 @@ impl orml_xtokens::Config for Runtime {
 	type ReserveProvider = AbsoluteAndRelativeReserve<SelfLocationAbsolute>;
 	type RateLimiter = ();
 	type RateLimiterId = ();
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+	use crate::{Runtime, RuntimeOrigin};
+	use frame_support::traits::fungibles::Inspect;
+	use sp_runtime::BuildStorage;
+	use xcm_builder::TakeRevenue;
+	use xcm_executor::traits::TransactAsset;
+
+	const RELAY_ASSET_ID: u32 = 0;
+
+	fn new_test_ext(min_balance: Balance) -> sp_io::TestExternalities {
+		let storage = frame_system::GenesisConfig::<Runtime>::default().build_storage().unwrap();
+		let mut ext = sp_io::TestExternalities::new(storage);
+		ext.execute_with(|| {
+			// Same setup as on Ajuna mainnet: DOT is asset 0, a reserve asset in the registry.
+			let root = RuntimeOrigin::root();
+			let admin = sp_runtime::MultiAddress::Id(TreasuryAccount::get());
+			Assets::force_create(root.clone(), RELAY_ASSET_ID.into(), admin, true, min_balance)
+				.unwrap();
+			AssetRegistry::register_reserve_asset(root, RELAY_ASSET_ID, Location::parent())
+				.unwrap();
+		});
+		ext
+	}
+
+	fn relay_fees_in_holding(amount: u128) -> xcm_executor::AssetsInHolding {
+		let context = XcmContext::with_message_id([0; 32]);
+		ReservedFungiblesTransactor::mint_asset(&(Location::parent(), amount).into(), &context)
+			.expect("DOT is handled by the reserve transactor")
+	}
+
+	#[test]
+	fn relay_native_xcm_fees_go_to_treasury() {
+		new_test_ext(1).execute_with(|| {
+			XcmFeesTo32ByteAccount::<ReservedFungiblesTransactor, AccountId, TreasuryAccount>::take_revenue(
+				relay_fees_in_holding(1_000),
+			);
+
+			assert_eq!(Assets::balance(RELAY_ASSET_ID, TreasuryAccount::get()), 1_000);
+			assert_eq!(Assets::total_issuance(RELAY_ASSET_ID), 1_000);
+		});
+	}
+
+	#[test]
+	fn relay_native_xcm_fees_below_min_balance_are_burnt_until_treasury_holds_dot() {
+		new_test_ext(100).execute_with(|| {
+			type FeesToTreasury =
+				XcmFeesTo32ByteAccount<ReservedFungiblesTransactor, AccountId, TreasuryAccount>;
+
+			// The treasury has no DOT account yet, dust cannot create it: burnt.
+			FeesToTreasury::take_revenue(relay_fees_in_holding(50));
+			assert_eq!(Assets::balance(RELAY_ASSET_ID, TreasuryAccount::get()), 0);
+			assert_eq!(Assets::total_issuance(RELAY_ASSET_ID), 0);
+
+			// Enough to create the account.
+			FeesToTreasury::take_revenue(relay_fees_in_holding(100));
+			assert_eq!(Assets::balance(RELAY_ASSET_ID, TreasuryAccount::get()), 100);
+
+			// Now small amounts are deposited too.
+			FeesToTreasury::take_revenue(relay_fees_in_holding(50));
+			assert_eq!(Assets::balance(RELAY_ASSET_ID, TreasuryAccount::get()), 150);
+			assert_eq!(Assets::total_issuance(RELAY_ASSET_ID), 150);
+		});
+	}
+
+	#[test]
+	fn undepositable_xcm_fees_are_burnt() {
+		new_test_ext(1).execute_with(|| {
+			// `LocalFungiblesTransactor` does not handle DOT (this was the fee config before), the
+			// fees are dropped without changing the total issuance.
+			XcmFeesTo32ByteAccount::<LocalFungiblesTransactor, AccountId, TreasuryAccount>::take_revenue(
+				relay_fees_in_holding(1_000),
+			);
+
+			assert_eq!(Assets::balance(RELAY_ASSET_ID, TreasuryAccount::get()), 0);
+			assert_eq!(Assets::total_issuance(RELAY_ASSET_ID), 0);
+		});
+	}
 }

@@ -172,4 +172,10 @@ impl<T: frame_system::Config> pallet_asset_conversion::WeightInfo for WeightInfo
 			.saturating_add(T::DbWeight::get().reads(8))
 			.saturating_add(T::DbWeight::get().writes((2_u64).saturating_mul(n.into())))
 	}
+	// Taken from the asset-hub-westend weights of polkadot-stable2606-5, like the rest of this file
+	// is taken from a system parachain.
+	fn get_reserves() -> Weight {
+		Weight::from_parts(16_000_000, 6566)
+			.saturating_add(T::DbWeight::get().reads(4))
+	}
 }

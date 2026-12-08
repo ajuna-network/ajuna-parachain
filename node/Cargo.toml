@@ -8,66 +8,24 @@ repository.workspace = true
 version.workspace    = true
 
 [dependencies]
+# The node is `polkadot-omni-node-lib`; the other dependencies are only used by the chain-spec code.
+polkadot-omni-node-lib = { workspace = true, features = ["rococo-native"] }
+
 # General
 color-eyre = { workspace = true, default-features = true }
-serde      = { workspace = true, features = ["std", "derive"] }
-jsonrpsee  = { workspace = true, features = ["server"] }
-futures    = { workspace = true, features = ["std"] }
 serde_json = { workspace = true, features = ["std"] }
 
-polkadot-omni-node-lib = { features = [
-	"rococo-native",
-], workspace = true }
-
 # Substrate
-# Note: `sp-core`, `sp-keyring`, `cumulus-primitives-core` and `xcm` are intentionally the
-# (older) versions the runtime is built with: they are only used together with types exported by
-# `ajuna-runtime` in the chain-spec code. See the workspace `Cargo.toml`.
-frame-benchmarking-cli         = { workspace = true }
-pallet-transaction-payment-rpc = { workspace = true }
-sc-basic-authorship            = { workspace = true }
-sc-chain-spec                  = { workspace = true }
-sc-cli                         = { workspace = true }
-sc-client-api                  = { workspace = true }
-sc-offchain                    = { workspace = true }
-sc-consensus                   = { workspace = true }
-sc-executor                    = { workspace = true, features = ["std"] }
-sc-network                     = { workspace = true }
-sc-network-sync                = { workspace = true }
-sc-rpc                         = { workspace = true }
-sc-service                     = { workspace = true }
-sc-sysinfo                     = { workspace = true }
-sc-telemetry                   = { workspace = true }
-sc-tracing                     = { workspace = true }
-sc-transaction-pool            = { workspace = true }
-sc-transaction-pool-api        = { workspace = true }
-sp-blockchain                  = { workspace = true }
-sp-core                        = { workspace = true, features = ["std"] }
-sp-keystore                    = { workspace = true, features = ["std"] }
-sp-keyring                     = { workspace = true }
-sp-timestamp                   = { workspace = true, features = ["std"] }
-substrate-frame-rpc-system     = { workspace = true }
-substrate-prometheus-endpoint  = { workspace = true }
-substrate-state-trie-migration-rpc = { workspace = true }
+sc-chain-spec = { workspace = true }
+sc-cli        = { workspace = true }
+sp-core       = { workspace = true, features = ["std"] }
+sp-keyring    = { workspace = true }
 
 # Polkadot
-# `rococo-native` is an ajuna adjustement, so we can run local setups.
-polkadot-cli        = { workspace = true, features = ["rococo-native"] }
-polkadot-primitives = { workspace = true, features = ["std"] }
-xcm         = { workspace = true, features = ["std"] }
+xcm = { workspace = true, features = ["std"] }
 
 # Cumulus
-cumulus-client-cli                    = { workspace = true }
-cumulus-client-collator               = { workspace = true }
-cumulus-client-consensus-aura         = { workspace = true }
-cumulus-client-consensus-common       = { workspace = true }
-cumulus-client-consensus-relay-chain  = { workspace = true }
-cumulus-client-parachain-inherent     = { workspace = true }
-cumulus-client-service                = { workspace = true }
-cumulus-primitives-core               = { workspace = true, features = ["std"] }
-cumulus-primitives-parachain-inherent = { workspace = true, features = ["std"] }
-cumulus-relay-chain-interface         = { workspace = true }
-color-print                           = { workspace = true }
+cumulus-primitives-core = { workspace = true, features = ["std"] }
 
 # Runtime
 ajuna-runtime = { workspace = true, features = ["std"] }
@@ -79,17 +37,12 @@ substrate-build-script-utils = { workspace = true }
 default = []
 runtime-benchmarks = [
 	"cumulus-primitives-core/runtime-benchmarks",
-	"frame-benchmarking-cli/runtime-benchmarks",
 	"ajuna-runtime/runtime-benchmarks",
-	"polkadot-cli/runtime-benchmarks",
-	"polkadot-primitives/runtime-benchmarks",
-	"sc-service/runtime-benchmarks",
 	"polkadot-omni-node-lib/runtime-benchmarks",
 	"xcm/runtime-benchmarks"
 ]
 try-runtime = [
 	"ajuna-runtime/try-runtime",
-	"polkadot-cli/try-runtime",
 	"polkadot-omni-node-lib/try-runtime"
 ]
 metadata-hash = ["ajuna-runtime/metadata-hash"]
