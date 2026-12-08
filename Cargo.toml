@@ -123,12 +123,12 @@ ajuna-runtime = { path = "runtime/ajuna" }
 
 # Ajuna Pallets
 # Pinned to a commit of branch `aaa-stable-backport-polkadot-stable2606-5`.
-pallet-ajuna-affiliates                   = { git = "https://github.com/ajuna-network/ajuna-pallets.git", rev = "db85f2333a3c01409adf023614dc6fad79d63792", default-features = false }
-pallet-ajuna-awesome-avatars              = { git = "https://github.com/ajuna-network/ajuna-pallets.git", rev = "db85f2333a3c01409adf023614dc6fad79d63792", default-features = false }
-pallet-ajuna-awesome-avatars-benchmarking = { git = "https://github.com/ajuna-network/ajuna-pallets.git", rev = "db85f2333a3c01409adf023614dc6fad79d63792", default-features = false }
-pallet-ajuna-nft-transfer                 = { git = "https://github.com/ajuna-network/ajuna-pallets.git", rev = "db85f2333a3c01409adf023614dc6fad79d63792", default-features = false }
-pallet-ajuna-tournament                   = { git = "https://github.com/ajuna-network/ajuna-pallets.git", rev = "db85f2333a3c01409adf023614dc6fad79d63792", default-features = false }
-orml-pallets-benchmarking                 = { git = "https://github.com/ajuna-network/ajuna-pallets.git", rev = "db85f2333a3c01409adf023614dc6fad79d63792", default-features = false }
+pallet-ajuna-affiliates                   = { git = "https://github.com/ajuna-network/ajuna-pallets.git", rev = "aea98ce60e917c39771fbad0b8555f85cec2833e", default-features = false }
+pallet-ajuna-awesome-avatars              = { git = "https://github.com/ajuna-network/ajuna-pallets.git", rev = "aea98ce60e917c39771fbad0b8555f85cec2833e", default-features = false }
+pallet-ajuna-awesome-avatars-benchmarking = { git = "https://github.com/ajuna-network/ajuna-pallets.git", rev = "aea98ce60e917c39771fbad0b8555f85cec2833e", default-features = false }
+pallet-ajuna-nft-transfer                 = { git = "https://github.com/ajuna-network/ajuna-pallets.git", rev = "aea98ce60e917c39771fbad0b8555f85cec2833e", default-features = false }
+pallet-ajuna-tournament                   = { git = "https://github.com/ajuna-network/ajuna-pallets.git", rev = "aea98ce60e917c39771fbad0b8555f85cec2833e", default-features = false }
+orml-pallets-benchmarking                 = { git = "https://github.com/ajuna-network/ajuna-pallets.git", rev = "aea98ce60e917c39771fbad0b8555f85cec2833e", default-features = false }
 
 # integritee pallets (upstream is discontinued, maintained in the ajuna fork)
 # Pinned to a commit of branch `polkadot-stable2606-5`.

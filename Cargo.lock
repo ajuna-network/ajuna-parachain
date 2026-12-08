@@ -8577,7 +8577,7 @@ dependencies = [
 [[package]]
 name = "orml-pallets-benchmarking"
 version = "0.15.0"
-source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=db85f2333a3c01409adf023614dc6fad79d63792#db85f2333a3c01409adf023614dc6fad79d63792"
+source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=aea98ce60e917c39771fbad0b8555f85cec2833e#aea98ce60e917c39771fbad0b8555f85cec2833e"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -8734,7 +8734,7 @@ dependencies = [
 [[package]]
 name = "pallet-ajuna-affiliates"
 version = "0.15.0"
-source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=db85f2333a3c01409adf023614dc6fad79d63792#db85f2333a3c01409adf023614dc6fad79d63792"
+source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=aea98ce60e917c39771fbad0b8555f85cec2833e#aea98ce60e917c39771fbad0b8555f85cec2833e"
 dependencies = [
  "frame-support",
  "frame-system",
@@ -8747,7 +8747,7 @@ dependencies = [
 [[package]]
 name = "pallet-ajuna-awesome-avatars"
 version = "0.15.0"
-source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=db85f2333a3c01409adf023614dc6fad79d63792#db85f2333a3c01409adf023614dc6fad79d63792"
+source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=aea98ce60e917c39771fbad0b8555f85cec2833e#aea98ce60e917c39771fbad0b8555f85cec2833e"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -8767,7 +8767,7 @@ dependencies = [
 [[package]]
 name = "pallet-ajuna-awesome-avatars-benchmarking"
 version = "0.15.0"
-source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=db85f2333a3c01409adf023614dc6fad79d63792#db85f2333a3c01409adf023614dc6fad79d63792"
+source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=aea98ce60e917c39771fbad0b8555f85cec2833e#aea98ce60e917c39771fbad0b8555f85cec2833e"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -8791,7 +8791,7 @@ dependencies = [
 [[package]]
 name = "pallet-ajuna-nft-transfer"
 version = "0.15.0"
-source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=db85f2333a3c01409adf023614dc6fad79d63792#db85f2333a3c01409adf023614dc6fad79d63792"
+source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=aea98ce60e917c39771fbad0b8555f85cec2833e#aea98ce60e917c39771fbad0b8555f85cec2833e"
 dependencies = [
  "frame-support",
  "frame-system",
@@ -8804,7 +8804,7 @@ dependencies = [
 [[package]]
 name = "pallet-ajuna-tournament"
 version = "0.15.0"
-source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=db85f2333a3c01409adf023614dc6fad79d63792#db85f2333a3c01409adf023614dc6fad79d63792"
+source = "git+https://github.com/ajuna-network/ajuna-pallets.git?rev=aea98ce60e917c39771fbad0b8555f85cec2833e#aea98ce60e917c39771fbad0b8555f85cec2833e"
 dependencies = [
  "frame-support",
  "frame-system",
